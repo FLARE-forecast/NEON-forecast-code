@@ -75,7 +75,10 @@ if (noaa_ready){
   source('./R/generate_forecast_score_arrow.R')
 }
 
-while(noaa_ready){
+n_run = 0 ## add counter for stopping run before timeout
+
+while(noaa_ready & n_run < 31){ ## stop after 30 runs so that we don't hit timeout
+  n_run = n_run + 1
   
   config <- FLAREr:::set_up_simulation(configure_run_file,lake_directory, config_set_name = config_set_name)
   
